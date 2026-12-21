@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -49,6 +50,11 @@ class MainActivity : AppCompatActivity() {
 
             buttonTrue.visibility = View.VISIBLE
             buttonFalse.visibility = View.VISIBLE
+
+            if (currentIndex == quesList.size - 1) {
+                buttonNext.isEnabled = false
+                buttonNext.visibility = View.INVISIBLE
+            }
         }
 
         fun checkAnswer(answer:Boolean) {
@@ -62,6 +68,14 @@ class MainActivity : AppCompatActivity() {
 
             buttonTrue.visibility = View.INVISIBLE
             buttonFalse.visibility = View.INVISIBLE
+
+            if (currentIndex == quesList.size - 1) {
+                Toast.makeText(
+                    this,
+                    "Правильных ответов: $correctAns из ${quesList.size}",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
         }
 
         buttonTrue.setOnClickListener {
@@ -73,7 +87,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         buttonNext.setOnClickListener {
-            if (isAnswered)
+            if (!isAnswered)
                 return@setOnClickListener
 
             if (currentIndex < quesList.size - 1) {
@@ -82,6 +96,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        showQuestion() //Start question
+        showQuestion() //Start quiz
     }
 }
