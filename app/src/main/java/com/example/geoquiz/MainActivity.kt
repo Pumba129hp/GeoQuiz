@@ -1,6 +1,7 @@
 package com.example.geoquiz
 
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.activity.ComponentActivity
@@ -37,5 +38,30 @@ class MainActivity : AppCompatActivity() {
         )
 
         val answers = booleanArrayOf(true, true, false, false, true, true)
+
+        var currentIndex = 0
+        var correctAns = 0
+        var isAnswered = false
+
+        fun showQuestion() {
+            question.text = quesList[currentIndex]
+            isAnswered = false
+
+            buttonTrue.visibility = View.VISIBLE
+            buttonFalse.visibility = View.VISIBLE
+        }
+
+        fun checkAnswer(answer:Boolean) {
+            if (isAnswered)
+                return
+
+            isAnswered = true
+
+            if (answer == answers[currentIndex])
+                correctAns++
+
+            buttonTrue.visibility = View.INVISIBLE
+            buttonFalse.visibility = View.INVISIBLE
+        }
     }
 }
