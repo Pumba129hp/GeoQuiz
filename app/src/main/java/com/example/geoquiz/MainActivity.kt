@@ -63,5 +63,25 @@ class MainActivity : AppCompatActivity() {
             buttonTrue.visibility = View.INVISIBLE
             buttonFalse.visibility = View.INVISIBLE
         }
+
+        buttonTrue.setOnClickListener {
+            checkAnswer(true)
+        }
+
+        buttonFalse.setOnClickListener {
+            checkAnswer(false)
+        }
+
+        buttonNext.setOnClickListener {
+            if (isAnswered)
+                return@setOnClickListener
+
+            if (currentIndex < quesList.size - 1) {
+                currentIndex++
+                showQuestion()
+            }
+        }
+
+        showQuestion() //Start question
     }
 }
